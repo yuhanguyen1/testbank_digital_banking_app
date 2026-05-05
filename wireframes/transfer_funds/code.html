@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Fund Transfer - TestBank</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;700&amp;family=Spline+Sans:wght@400;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#225100",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#1a4e4f",
+                        "action-green-hover": "#9CEE69",
+                        "primary-fixed-dim": "#7fdd43",
+                        "outline-variant": "#bfcab3",
+                        "surface-container": "#f0eded",
+                        "surface-warm": "#FFF5ED",
+                        "primary-container": "#87e64b",
+                        "text-tertiary": "#404040",
+                        "on-error-container": "#93000a",
+                        "text-secondary": "#707070",
+                        "surface-variant": "#e5e2e1",
+                        "on-secondary-fixed": "#001946",
+                        "on-surface": "#1c1b1b",
+                        "on-secondary-fixed-variant": "#00419d",
+                        "border-light": "#CCCCCC",
+                        "inverse-surface": "#313030",
+                        "soft-cream": "#DDEECC",
+                        "on-primary-fixed": "#092100",
+                        "primary-fixed": "#9afa5d",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#404a38",
+                        "text-primary": "#191919",
+                        "on-tertiary-fixed": "#002020",
+                        "tertiary-fixed": "#b9ecec",
+                        "surface-dim": "#dcd9d9",
+                        "error-red": "#FF6B6B",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#0055c8",
+                        "error-container": "#ffdad6",
+                        "deep-teal": "#1A4200",
+                        "primary": "#2f6c00",
+                        "surface-bright": "#fcf9f8",
+                        "surface-container-high": "#eae7e7",
+                        "inverse-primary": "#7fdd43",
+                        "background": "#fcf9f8",
+                        "surface-container-low": "#f6f3f2",
+                        "secondary-fixed-dim": "#b1c5ff",
+                        "secondary-fixed": "#d9e2ff",
+                        "outline": "#707a66",
+                        "secondary-container": "#2a6eea",
+                        "on-background": "#1c1b1b",
+                        "surface-off-white": "#F9F9FB",
+                        "tertiary": "#356667",
+                        "on-tertiary-container": "#2d5f60",
+                        "on-primary-container": "#2b6400",
+                        "surface": "#fcf9f8",
+                        "tertiary-container": "#a5d8d8",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#2f6c00",
+                        "tertiary-fixed-dim": "#9dd0d0",
+                        "inverse-on-surface": "#f3f0ef",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#fefcff",
+                        "surface-container-highest": "#e5e2e1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section": "52px",
+                        "container-max": "1440px",
+                        "xs": "8px",
+                        "md": "24px",
+                        "sm": "16px",
+                        "xl": "44px",
+                        "lg": "32px",
+                        "micro": "4px"
+                    },
+                    "fontFamily": {
+                        "nav": ["Lexend"],
+                        "h2": ["Spline Sans"],
+                        "body": ["Lexend"],
+                        "h3": ["Spline Sans"],
+                        "caption": ["Lexend"],
+                        "display": ["Spline Sans"],
+                        "h1": ["Spline Sans"],
+                        "label": ["Spline Sans"],
+                        "button": ["Lexend"]
+                    },
+                    "fontSize": {
+                        "nav": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+                        "h2": ["36px", { "lineHeight": "54px", "fontWeight": "600" }],
+                        "body": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "h3": ["18px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "caption": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "display": ["48px", { "lineHeight": "48px", "letterSpacing": "0px", "fontWeight": "600" }],
+                        "h1": ["48px", { "lineHeight": "48px", "fontWeight": "600" }],
+                        "label": ["14px", { "lineHeight": "22.4px", "fontWeight": "400" }],
+                        "button": ["15px", { "lineHeight": "22.5px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="bg-white dark:bg-zinc-950 shadow-sm docked full-width top-0 border-b border-zinc-100 dark:border-zinc-800">
+<div class="flex items-center justify-between w-full h-[153px] px-8 max-w-[1440px] mx-auto">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-[#87E64B] text-3xl" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+<h1 class="font-['Spline_Sans'] font-bold tracking-tight text-xl font-black text-zinc-900 dark:text-white">TestBank</h1>
+</div>
+<!-- Desktop Nav -->
+<nav class="hidden md:flex gap-md">
+<a class="text-zinc-500 dark:text-zinc-400 font-nav text-nav hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors px-4 py-2 rounded-md active:scale-95 duration-200" href="#">Home</a>
+<a class="text-zinc-500 dark:text-zinc-400 font-nav text-nav hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors px-4 py-2 rounded-md active:scale-95 duration-200" href="#">Accounts</a>
+<a class="text-[#87E64B] border-b-2 border-[#87E64B] font-nav text-nav hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors px-4 py-2 active:scale-95 duration-200" href="#">Transfers</a>
+<a class="text-zinc-500 dark:text-zinc-400 font-nav text-nav hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors px-4 py-2 rounded-md active:scale-95 duration-200" href="#">History</a>
+<a class="text-zinc-500 dark:text-zinc-400 font-nav text-nav hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors px-4 py-2 rounded-md active:scale-95 duration-200" href="#">Security</a>
+</nav>
+<div class="w-12 h-12 rounded-full bg-surface-container overflow-hidden">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="A close-up studio portrait of a professional individual looking confident and approachable. The lighting is soft and bright, emphasizing clarity and trust. The background is a clean, neutral white, aligning with a modern, high-contrast digital interface aesthetic. The overall mood is welcoming and secure." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYe8zjAo00U8oAcjERKdbgBf_YV-3MiyFztRLg_D0rwaCdmSu_yvAwoJz3TAMFBvtklLcB8LgqPhe7B9lMPZrLlp7qWrZv_4wXSey5GY-TTySetnetIDYrLpuEtSJ7oVuEd2Pdm2ugLCqcVmPz0_Wx9tDAsqorN0jnOZLtXQJESYDq4po1kKQQ3S91TIXHzoNAdePy7zPJHPcFtAXkAjfwWcyl2W4WYqDclu0AI2o8IK28yU5CYjvVDhH3y7ulBagAGIEYOZ9JuC2K"/>
+</div>
+</div>
+</header>
+<main class="max-w-[800px] mx-auto px-sm md:px-lg mt-section">
+<div class="mb-xl text-center">
+<h2 class="font-h1 text-h1 text-on-surface mb-xs">Send Funds</h2>
+<p class="font-body text-body text-text-secondary">Securely transfer money to anyone, anywhere.</p>
+</div>
+<div class="bg-surface rounded-xl shadow-[0_5px_25px_0_rgba(0,0,0,0.1)] p-md md:p-lg">
+<!-- Step 1: Source -->
+<section class="mb-lg">
+<h3 class="font-h3 text-h3 text-on-surface mb-sm flex items-center gap-xs">
+<span class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-sm">1</span>
+                    From Account
+                </h3>
+<div class="border border-border-light rounded-lg p-sm flex items-center justify-between cursor-pointer hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-text-secondary">account_balance</span>
+</div>
+<div>
+<p class="font-label text-label font-bold text-text-primary">Main Checking</p>
+<p class="font-caption text-caption text-text-secondary">Available: $12,450.00</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-text-secondary">expand_more</span>
+</div>
+</section>
+<!-- Step 2: Recipient -->
+<section class="mb-lg">
+<h3 class="font-h3 text-h3 text-on-surface mb-sm flex items-center gap-xs">
+<span class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-sm">2</span>
+                    To Recipient
+                </h3>
+<div class="relative mb-sm">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-text-secondary">search</span>
+<input class="w-full h-12 pl-xl pr-sm border border-border-light rounded-lg focus:ring-2 focus:ring-secondary focus:border-secondary font-body text-body text-text-primary bg-white" placeholder="Search name, email, or account number" type="text"/>
+</div>
+<div class="flex gap-sm overflow-x-auto pb-sm snap-x">
+<div class="flex-shrink-0 flex flex-col items-center gap-xs snap-start cursor-pointer hover:opacity-80 transition-opacity">
+<div class="w-14 h-14 rounded-full border border-border-light flex items-center justify-center border-dashed">
+<span class="material-symbols-outlined text-text-secondary">add</span>
+</div>
+<span class="font-caption text-caption text-text-primary text-center">New</span>
+</div>
+<div class="flex-shrink-0 flex flex-col items-center gap-xs snap-start cursor-pointer hover:opacity-80 transition-opacity">
+<img alt="Sarah J." class="w-14 h-14 rounded-full object-cover shadow-sm" data-alt="A small circular avatar portrait of a smiling woman. The lighting is bright and natural, set against a blurred background. The aesthetic is clean and modern, matching a friendly digital banking interface. The color palette emphasizes warm skin tones and crisp whites." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmndIH5rt5PyHdPcB-XyBH6nJDNWHaoeipWBLqOMo0kNIA1pc25SZ_x3DlPsXZTMt-_nYLzkUqmHUi3loIGgyQ4WVMxwcMwFtp66BH8VfZeWJmQ_FuhbAYgpflS_P01rfn49xZTFG4bf6uKPksnaWz56gA0mdf7SYdLWs_kzhwQs5g7kmU0w40q-pFxPfb9Eyj898071y8Ny96CpO530CEwYHueJ2_rQkwo70Pvq3mYmrtaGhU0J5hDlV3YszlDTgzlPS0j3CQlORk"/>
+<span class="font-caption text-caption text-text-primary text-center">Sarah J.</span>
+</div>
+<div class="flex-shrink-0 flex flex-col items-center gap-xs snap-start cursor-pointer hover:opacity-80 transition-opacity">
+<div class="w-14 h-14 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center font-bold text-lg shadow-sm">MR</div>
+<span class="font-caption text-caption text-text-primary text-center">Mike R.</span>
+</div>
+<div class="flex-shrink-0 flex flex-col items-center gap-xs snap-start cursor-pointer hover:opacity-80 transition-opacity">
+<img alt="David L." class="w-14 h-14 rounded-full object-cover shadow-sm" data-alt="A small circular avatar portrait of a professional man. The lighting is bright and natural, set against a clean, light background. The aesthetic is modern and trustworthy, matching a digital banking interface. The color palette emphasizes natural tones and crisp whites." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7ZC54YHuGXAS9arxnM8EI86TD0TygGXwk4LBBIkF4bmOaRxTyUpy8KRWfsKRQmKyTPQSu4OpTXK6qQzRDhcY6WjTm0RgeeWaCwGfelSYTU93DHt9fQhCMhlqGyWux5dX3czVlhE0LUF4MtB_uVfcMfuL6yhK-G5EVxNX0luZDHPugNQiuDjsSblKopx-KCTrCVCfhfg94d7jIvbnFPlxjK_PNw7I15PU-2epBrumR6-JX-uH4dgg10jRo4BSPml-ceFkGGq2lzGMC"/>
+<span class="font-caption text-caption text-text-primary text-center">David L.</span>
+</div>
+</div>
+</section>
+<!-- Step 3: Amount -->
+<section class="mb-xl text-center">
+<h3 class="font-h3 text-h3 text-on-surface mb-md flex items-center justify-center gap-xs">
+<span class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-sm">3</span>
+                    Amount
+                </h3>
+<div class="flex justify-center items-end gap-xs mb-sm">
+<span class="font-display text-display text-text-secondary mb-2">$</span>
+<input class="text-6xl font-display font-bold text-text-primary bg-transparent border-none focus:ring-0 w-full max-w-[300px] text-center p-0 placeholder-text-secondary/30" placeholder="0.00" type="number"/>
+</div>
+<p class="font-caption text-caption text-text-secondary">No transfer fee</p>
+</section>
+<!-- Action -->
+<button class="w-full h-12 bg-[#87E64B] hover:bg-action-green-hover text-[#191919] font-button text-button rounded-lg shadow-[0_5px_25px_0_rgba(0,0,0,0.1)] hover:shadow-[0_8px_30px_0_rgba(0,0,0,0.15)] transition-all active:scale-[0.98]">
+                Review &amp; Send
+            </button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="md:hidden bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md fixed bottom-0 w-full rounded-t-2xl border-t border-zinc-100 dark:border-zinc-800 shadow-[0_-5px_25px_0_rgba(0,0,0,0.1)] fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe">
+<a class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-500 hover:text-zinc-600 hover:opacity-80 transition-opacity active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="text-[12px] font-bold font-['Spline_Sans']">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-500 hover:text-zinc-600 hover:opacity-80 transition-opacity active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1">credit_card</span>
+<span class="text-[12px] font-bold font-['Spline_Sans']">Accounts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-900 dark:text-white bg-[#87E64B] rounded-xl px-3 py-1.5 transition-all hover:opacity-80 transition-opacity active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">swap_horiz</span>
+<span class="text-[12px] font-bold font-['Spline_Sans'] text-[#87E64B]">Transfers</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-500 hover:text-zinc-600 hover:opacity-80 transition-opacity active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1">history</span>
+<span class="text-[12px] font-bold font-['Spline_Sans']">History</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-500 hover:text-zinc-600 hover:opacity-80 transition-opacity active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1">shield</span>
+<span class="text-[12px] font-bold font-['Spline_Sans']">Security</span>
+</a>
+</nav>
+</body></html>

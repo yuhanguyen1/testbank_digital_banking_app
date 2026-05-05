@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Security &amp; Settings - TestBank</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@400;600;700;800;900&amp;family=Lexend:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#225100",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#1a4e4f",
+                        "action-green-hover": "#9CEE69",
+                        "primary-fixed-dim": "#7fdd43",
+                        "outline-variant": "#bfcab3",
+                        "surface-container": "#f0eded",
+                        "surface-warm": "#FFF5ED",
+                        "primary-container": "#87e64b",
+                        "text-tertiary": "#404040",
+                        "on-error-container": "#93000a",
+                        "text-secondary": "#707070",
+                        "surface-variant": "#e5e2e1",
+                        "on-secondary-fixed": "#001946",
+                        "on-surface": "#1c1b1b",
+                        "on-secondary-fixed-variant": "#00419d",
+                        "border-light": "#CCCCCC",
+                        "inverse-surface": "#313030",
+                        "soft-cream": "#DDEECC",
+                        "on-primary-fixed": "#092100",
+                        "primary-fixed": "#9afa5d",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#404a38",
+                        "text-primary": "#191919",
+                        "on-tertiary-fixed": "#002020",
+                        "tertiary-fixed": "#b9ecec",
+                        "surface-dim": "#dcd9d9",
+                        "error-red": "#FF6B6B",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#0055c8",
+                        "error-container": "#ffdad6",
+                        "deep-teal": "#1A4200",
+                        "primary": "#2f6c00",
+                        "surface-bright": "#fcf9f8",
+                        "surface-container-high": "#eae7e7",
+                        "inverse-primary": "#7fdd43",
+                        "background": "#fcf9f8",
+                        "surface-container-low": "#f6f3f2",
+                        "secondary-fixed-dim": "#b1c5ff",
+                        "secondary-fixed": "#d9e2ff",
+                        "outline": "#707a66",
+                        "secondary-container": "#2a6eea",
+                        "on-background": "#1c1b1b",
+                        "surface-off-white": "#F9F9FB",
+                        "tertiary": "#356667",
+                        "on-tertiary-container": "#2d5f60",
+                        "on-primary-container": "#2b6400",
+                        "surface": "#fcf9f8",
+                        "tertiary-container": "#a5d8d8",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#2f6c00",
+                        "tertiary-fixed-dim": "#9dd0d0",
+                        "inverse-on-surface": "#f3f0ef",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#fefcff",
+                        "surface-container-highest": "#e5e2e1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section": "52px",
+                        "container-max": "1440px",
+                        "xs": "8px",
+                        "md": "24px",
+                        "sm": "16px",
+                        "xl": "44px",
+                        "lg": "32px",
+                        "micro": "4px"
+                    },
+                    "fontFamily": {
+                        "nav": ["Lexend"],
+                        "h2": ["Spline Sans"],
+                        "body": ["Lexend"],
+                        "h3": ["Spline Sans"],
+                        "caption": ["Lexend"],
+                        "display": ["Spline Sans"],
+                        "h1": ["Spline Sans"],
+                        "label": ["Spline Sans"],
+                        "button": ["Lexend"]
+                    },
+                    "fontSize": {
+                        "nav": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+                        "h2": ["36px", { "lineHeight": "54px", "fontWeight": "600" }],
+                        "body": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "h3": ["18px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "caption": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "display": ["48px", { "lineHeight": "48px", "letterSpacing": "0px", "fontWeight": "600" }],
+                        "h1": ["48px", { "lineHeight": "48px", "fontWeight": "600" }],
+                        "label": ["14px", { "lineHeight": "22.4px", "fontWeight": "400" }],
+                        "button": ["15px", { "lineHeight": "22.5px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #87e64b;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #87e64b;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body min-h-screen flex flex-col pb-24 md:pb-0">
+<!-- TopAppBar -->
+<header class="bg-white shadow-sm flex items-center justify-between w-full h-[153px] px-8 max-w-[1440px] mx-auto hidden md:flex z-50">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-[#87E64B] text-3xl" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-['Spline_Sans'] font-bold tracking-tight text-xl text-zinc-900">TestBank</span>
+</div>
+<nav class="flex items-center gap-8 h-full">
+<a class="h-full flex items-center px-4 font-nav text-nav text-zinc-500 hover:bg-zinc-50 transition-colors" href="#">Home</a>
+<a class="h-full flex items-center px-4 font-nav text-nav text-zinc-500 hover:bg-zinc-50 transition-colors" href="#">Accounts</a>
+<a class="h-full flex items-center px-4 font-nav text-nav text-zinc-500 hover:bg-zinc-50 transition-colors" href="#">Transfers</a>
+<a class="h-full flex items-center px-4 font-nav text-nav text-zinc-500 hover:bg-zinc-50 transition-colors" href="#">History</a>
+<a class="h-full flex items-center px-4 font-nav text-nav text-[#87E64B] border-b-2 border-[#87E64B] hover:bg-zinc-50 transition-colors active:scale-95 duration-200" href="#">Security</a>
+</nav>
+<div class="flex items-center">
+<div class="w-10 h-10 rounded-full bg-surface-variant overflow-hidden">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="A close-up portrait of a professional individual in a modern office setting. The lighting is soft and natural, contributing to a bright, approachable, and high-quality light-mode aesthetic. The individual is wearing contemporary business casual attire, fitting seamlessly into a clean, energetic, and professional modern corporate UI environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoRmkCeirvhMtXXLDUw1TGAzB3eUa8H1od6FNOkOIywvS01_AiYkNOqisTUUIhYIdeSACwNNZmSbIO55ug73EQR13YRPQ_sIlN65pnsaxP3VsC4LyMTb8fjolu1BEjZjJiFdU89d9ToC53vMCAT2jlcw0clnQf3WhM5uRuCUvZrJRUWq0VYGyzM4IUGyOOaU7dBBsvhDYl-8swFZ73oeFDZoBUIJYnc4bMhq0wWjhSgkTP7RWg9ZK66eMIYKAoyuwiwvd5LDq9-FxM"/>
+</div>
+</div>
+</header>
+<!-- Mobile Header Fallback (For when TopAppBar is hidden on small screens) -->
+<header class="md:hidden bg-white shadow-sm flex items-center justify-between w-full h-[72px] px-4 z-40 fixed top-0">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#87E64B] text-2xl" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-['Spline_Sans'] font-bold tracking-tight text-lg text-zinc-900">TestBank</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-variant overflow-hidden">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="A close-up portrait of a professional individual in a modern office setting. The lighting is soft and natural, contributing to a bright, approachable, and high-quality light-mode aesthetic. The individual is wearing contemporary business casual attire, fitting seamlessly into a clean, energetic, and professional modern corporate UI environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7L7lKg4HsUKjnLv7KKHGyYbEW7RZHBNu-V4wGMVNBib6FtojiJ7Fukcrb3zyLY6K0jDB65DsRBHRjh67R5VjyaSOBDP3RWDHXzadl2vNGNqgimDB206aXIYO-g1LTwq5BO1p0vF0IHD1F7gNUpA03ILWk-fqAIv31d-BUipr8waFzhsYIfKukm3bDaa1IJYoZR3RSyuXdzlAZtmCVJoFG-5PWH7xrX60sk4zHlKwp5gdpMYJaKTsY1zYLfUy8L29Z-6Hgb8cw3HvY"/>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow w-full max-w-container-max mx-auto px-sm md:px-lg lg:px-lg pt-24 md:pt-section pb-section">
+<div class="mb-xl">
+<h1 class="font-h1 text-h1 text-on-surface mb-xs">Security &amp; Settings</h1>
+<p class="font-body text-body text-text-secondary">Manage your account security and personal preferences.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Security Settings Column -->
+<div class="lg:col-span-8 flex flex-col gap-6">
+<!-- Authentication Card -->
+<section class="bg-white rounded-lg shadow-[0_5px_25px_0_rgba(0,0,0,0.1)] p-md transition-shadow hover:shadow-[0_8px_30px_0_rgba(0,0,0,0.15)] duration-300">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-full bg-soft-cream flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined" data-icon="lock">lock</span>
+</div>
+<h2 class="font-h2 text-h3 text-on-surface">Authentication</h2>
+</div>
+<div class="flex flex-col gap-0 divide-y divide-border-light">
+<!-- Biometric Login Toggle -->
+<div class="flex items-center justify-between py-4 min-h-[48px]">
+<div class="flex flex-col">
+<span class="font-h3 text-body text-text-primary">Biometric Login</span>
+<span class="font-caption text-caption text-text-secondary">Use Face ID or Touch ID to log in quickly.</span>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer transition-all duration-300 z-10" id="biometric-toggle" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-variant cursor-pointer transition-colors duration-300" for="biometric-toggle"></label>
+</div>
+</div>
+<!-- 2FA Toggle -->
+<div class="flex items-center justify-between py-4 min-h-[48px]">
+<div class="flex flex-col">
+<span class="font-h3 text-body text-text-primary">Two-Factor Authentication</span>
+<span class="font-caption text-caption text-text-secondary">Require an extra code when logging in.</span>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer transition-all duration-300 z-10" id="tfa-toggle" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-variant cursor-pointer transition-colors duration-300" for="tfa-toggle"></label>
+</div>
+</div>
+</div>
+</section>
+<!-- Alerts & Monitoring Card -->
+<section class="bg-white rounded-lg shadow-[0_5px_25px_0_rgba(0,0,0,0.1)] p-md transition-shadow hover:shadow-[0_8px_30px_0_rgba(0,0,0,0.15)] duration-300">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-full bg-soft-cream flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined" data-icon="notifications_active">notifications_active</span>
+</div>
+<h2 class="font-h2 text-h3 text-on-surface">Alerts &amp; Monitoring</h2>
+</div>
+<div class="flex flex-col gap-0 divide-y divide-border-light">
+<!-- Transaction Alerts Toggle -->
+<div class="flex items-center justify-between py-4 min-h-[48px]">
+<div class="flex flex-col">
+<span class="font-h3 text-body text-text-primary">Transaction Alerts</span>
+<span class="font-caption text-caption text-text-secondary">Get notified for purchases over a set amount.</span>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer transition-all duration-300 z-10" id="alerts-toggle" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-variant cursor-pointer transition-colors duration-300" for="alerts-toggle"></label>
+</div>
+</div>
+<!-- Security Log Link -->
+<a class="flex items-center justify-between py-4 min-h-[48px] group hover:bg-surface-off-white -mx-md px-md transition-colors" href="#">
+<div class="flex flex-col">
+<span class="font-h3 text-body text-text-primary group-hover:text-on-secondary-fixed-variant transition-colors">Security Log</span>
+<span class="font-caption text-caption text-text-secondary">Review recent login activity and devices.</span>
+</div>
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary-container transition-colors" data-icon="chevron_right">chevron_right</span>
+</a>
+</div>
+</section>
+<!-- PIN & Passwords Card -->
+<section class="bg-white rounded-lg shadow-[0_5px_25px_0_rgba(0,0,0,0.1)] p-md transition-shadow hover:shadow-[0_8px_30px_0_rgba(0,0,0,0.15)] duration-300">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-full bg-soft-cream flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined" data-icon="pin">pin</span>
+</div>
+<h2 class="font-h2 text-h3 text-on-surface">PIN &amp; Passwords</h2>
+</div>
+<div class="flex flex-col gap-0 divide-y divide-border-light">
+<!-- Change PIN -->
+<a class="flex items-center justify-between py-4 min-h-[48px] group hover:bg-surface-off-white -mx-md px-md transition-colors" href="#">
+<div class="flex flex-col">
+<span class="font-h3 text-body text-text-primary group-hover:text-on-secondary-fixed-variant transition-colors">Change PIN</span>
+<span class="font-caption text-caption text-text-secondary">Update your 4-digit access code.</span>
+</div>
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary-container transition-colors" data-icon="chevron_right">chevron_right</span>
+</a>
+<!-- Change Password -->
+<a class="flex items-center justify-between py-4 min-h-[48px] group hover:bg-surface-off-white -mx-md px-md transition-colors" href="#">
+<div class="flex flex-col">
+<span class="font-h3 text-body text-text-primary group-hover:text-on-secondary-fixed-variant transition-colors">Change Password</span>
+<span class="font-caption text-caption text-text-secondary">Update your online banking password.</span>
+</div>
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary-container transition-colors" data-icon="chevron_right">chevron_right</span>
+</a>
+</div>
+</section>
+</div>
+<!-- Profile Settings Column (Side) -->
+<div class="lg:col-span-4 flex flex-col gap-6">
+<!-- Profile Settings Card -->
+<section class="bg-surface-off-white rounded-lg border border-border-light p-md">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</div>
+<h2 class="font-h2 text-h3 text-on-surface">Profile Settings</h2>
+</div>
+<div class="flex flex-col gap-4">
+<div class="flex flex-col gap-1">
+<label class="font-label text-label text-text-secondary">Email Address</label>
+<div class="relative">
+<input class="w-full h-12 bg-white border border-border-light rounded px-4 font-body text-body text-text-primary focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent transition-shadow" readonly="" type="email" value="alex.designer@example.com"/>
+<button class="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-text-secondary hover:text-primary-container transition-colors h-10 min-w-[40px] flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label text-label text-text-secondary">Phone Number</label>
+<div class="relative">
+<input class="w-full h-12 bg-white border border-border-light rounded px-4 font-body text-body text-text-primary focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent transition-shadow" readonly="" type="tel" value="+1 (555) 123-4567"/>
+<button class="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-text-secondary hover:text-primary-container transition-colors h-10 min-w-[40px] flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col gap-1 mt-2">
+<label class="font-label text-label text-text-secondary">Mailing Address</label>
+<div class="bg-white border border-border-light rounded p-4 flex justify-between items-start">
+<p class="font-body text-body text-text-primary max-w-[200px]">123 Creative Studio Way, Suite 400<br/>Design District, CA 90210</p>
+<button class="text-text-secondary hover:text-primary-container transition-colors h-10 min-w-[40px] flex items-center justify-center mt-[-8px] mr-[-8px]">
+<span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md fixed bottom-0 w-full rounded-t-2xl shadow-[0_-5px_25px_0_rgba(0,0,0,0.1)] fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe">
+<a class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-500 hover:text-zinc-600 hover:opacity-80 transition-opacity active:scale-90 transition-transform h-12 min-w-[48px]" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-[12px] font-bold font-['Spline_Sans'] mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-500 hover:text-zinc-600 hover:opacity-80 transition-opacity active:scale-90 transition-transform h-12 min-w-[48px]" href="#">
+<span class="material-symbols-outlined" data-icon="credit_card">credit_card</span>
+<span class="text-[12px] font-bold font-['Spline_Sans'] mt-1">Accounts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-500 hover:text-zinc-600 hover:opacity-80 transition-opacity active:scale-90 transition-transform h-12 min-w-[48px]" href="#">
+<span class="material-symbols-outlined" data-icon="swap_horiz">swap_horiz</span>
+<span class="text-[12px] font-bold font-['Spline_Sans'] mt-1">Transfers</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-500 hover:text-zinc-600 hover:opacity-80 transition-opacity active:scale-90 transition-transform h-12 min-w-[48px]" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="text-[12px] font-bold font-['Spline_Sans'] mt-1">History</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-900 dark:text-white bg-[#87E64B] rounded-xl px-3 py-1.5 transition-all hover:opacity-80 transition-opacity active:scale-90 transition-transform h-12 min-w-[48px]" href="#">
+<span class="material-symbols-outlined" data-icon="shield">shield</span>
+<span class="text-[12px] font-bold font-['Spline_Sans'] mt-1">Security</span>
+</a>
+</nav>
+</body></html>
